@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Missing You More Every Day</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display, and Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400..800;1,400..700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            royal: '#2d0a3b',
+            velvet: '#5b1466',
+            crimson: '#a30f32',
+            rosegold: '#f7c6c7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Rich dreamy animated gradient background */
+    body {
+      background: linear-gradient(-45deg, #1b0628, #3d0c4f, #7a0f2e, #b31237, #4a0e4e);
+      background-size: 400% 400%;
+      animation: gradientShift 16s ease infinite;
+      color: #fff5f7;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Glassmorphism utility */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(247, 198, 199, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Soft glowing aura behind the spinning rose */
+    .rose-aura {
+      background: radial-gradient(circle, rgba(220, 20, 60, 0.45) 0%, rgba(128, 0, 128, 0.28) 45%, rgba(0, 0, 0, 0) 72%);
+      filter: blur(18px);
+      animation: pulseAura 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.95); opacity: 0.75; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+
+    /* Polaroid frame hover effect */
+    .polaroid {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 24px 48px rgba(179, 18, 55, 0.4), 0 0 20px rgba(168, 85, 247, 0.35);
+      z-index: 10;
+    }
+
+    /* Glowing button */
+    .glow-btn {
+      box-shadow: 0 0 20px rgba(225, 29, 72, 0.5), 0 0 35px rgba(147, 51, 234, 0.35);
+      transition: all 0.3s ease;
+    }
+    .glow-btn:hover {
+      box-shadow: 0 0 28px rgba(244, 63, 94, 0.75), 0 0 48px rgba(192, 132, 252, 0.55);
+      transform: translateY(-2px);
+    }
+
+    /* Background floating particles canvas */
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle text glow */
+    .text-glow {
+      text-shadow: 0 2px 18px rgba(244, 63, 94, 0.45), 0 0 32px rgba(168, 85, 247, 0.3);
+    }
+
+    /* Animated audio equalizer bars */
+    .eq-bar {
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(to top, #e11d48, #e879f9);
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out 0.15s infinite alternate; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBounce 0.85s ease-in-out 0.3s infinite alternate; }
+    .eq-playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out 0.05s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* Gentle pulse on Play button while waiting for first user interaction */
+    .play-pulse {
+      animation: softPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.65); }
+      50% { box-shadow: 0 0 0 9px rgba(168, 85, 247, 0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-500/40 selection:text-white">
+
+  <!-- Ambient Floating Petals & Hearts Canvas -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 flex flex-col items-center w-full">
+
+    <!-- ================= 1. HERO SECTION: SPINNING ROSE ================= -->
+    <section id="hero" class="min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 text-center">
+      
+      <!-- Spinning Rose Canvas Container -->
+      <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center mb-4">
+        <!-- Soft Red & Purple Aura -->
+        <div class="absolute inset-0 rounded-full rose-aura"></div>
+        <!-- Programmed Rose Canvas -->
+        <canvas id="roseCanvas" class="relative z-10 w-full h-full cursor-pointer" title="Click to burst petals!"></canvas>
+      </div>
+
+      <!-- Subtle Rose Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button id="toggleSpeedBtn" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 border border-rosegold/30 text-rosegold transition flex items-center gap-2 backdrop-blur-md">
+          <span id="speedIcon">✨</span>
+          <span id="speedLabel">Spin: Gentle</span>
+        </button>
+        <button id="burstPetalsBtn" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-rose-600/80 to-purple-600/80 hover:from-rose-500 hover:to-purple-500 border border-rosegold/30 text-white transition flex items-center gap-2 backdrop-blur-md shadow-lg">
+          <span>🌹</span>
+          <span>Burst Petals</span>
+        </button>
+      </div>
+
+      <!-- Poetic Headline -->
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-rosegold text-glow leading-tight mb-4">
+        Missing You More Every Day
+      </h1>
+
+      <p class="font-serif italic text-base sm:text-lg md:text-xl text-rose-100/90 max-w-xl mx-auto mb-8 leading-relaxed">
+        Every song reminds me of your laugh, every quiet moment makes me wish you were right here beside me.
+      </p>
+
+      <!-- CTA Scroll Button -->
+      <a href="#note" class="glow-btn inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-purple-700 text-white font-medium text-sm sm:text-base border border-rosegold/40">
+        <span>Read My Note</span>
+        <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ================= 2. VIDEO SECTION: OUR MOMENT TOGETHER ================= -->
+    <section id="video-section" class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-10">
+        <span class="uppercase tracking-[0.25em] text-xs text-rosegold/80 font-medium">A Memory In Motion</span>
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-white text-glow mt-1">Our Moment Together</h2>
+      </div>
+
+      <div class="glass-card rounded-3xl p-4 sm:p-6 md:p-8">
+        <!-- Video Frame -->
+        <div class="relative rounded-2xl overflow-hidden bg-black/60 border border-rosegold/20 shadow-2xl aspect-[9/16] max-h-[540px] mx-auto flex items-center justify-center">
+          <video id="ourVideo" class="w-full h-full object-cover" src="images/WhatsApp Video 2026-12-22 at 20.49.36.mp4" autoplay muted loop playsinline></video>
+          
+          <!-- Fallback overlay shown only if video fails to load -->
+          <div id="videoFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-purple-950/90 to-rose-950/90">
+            <span class="text-4xl mb-3">🎥</span>
+            <p class="font-serif text-lg text-rosegold mb-1">Video not auto-loaded in preview</p>
+            <p class="text-xs text-rose-100/75 max-w-xs mb-4">If viewing offline or inside a sandboxed preview, tap below to load <code class="text-rose-200">video_1.mp4</code> from your device.</p>
+            <label class="cursor-pointer px-5 py-2.5 rounded-full bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-medium transition shadow-md">
+              Choose Video File
+              <input type="file" accept="video/*" class="hidden" onchange="loadLocalVideo(event)" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Custom Stylish Controls -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button id="playPauseBtn" class="px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-rosegold/30 text-sm text-white transition flex items-center gap-2">
+            <span id="playPauseIcon">⏸</span>
+            <span id="playPauseText">Pause</span>
+          </button>
+          <button id="muteToggleBtn" class="px-5 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-rosegold/30 text-sm text-white transition flex items-center gap-2">
+            <span id="muteIcon">🔇</span>
+            <span id="muteText">Unmute</span>
+          </button>
+          <label class="cursor-pointer px-4 py-2 rounded-full bg-purple-500/20 hover:bg-purple-500/35 border border-purple-300/30 text-xs sm:text-sm text-rose-100 transition flex items-center gap-2">
+            <span>📁</span>
+            <span>Swap Video</span>
+            <input type="file" accept="video/*" class="hidden" onchange="loadLocalVideo(event)" />
+          </label>
+        </div>
+
+        <p class="font-serif italic text-center text-rose-100/90 mt-5 text-sm sm:text-base max-w-lg mx-auto">
+          "I replay moments like this in my head all day. Nothing compares to the warmth and joy of being right next to you."
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 3. PHOTO GALLERY: PICTURES OF US ================= -->
+    <section id="gallery" class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center mb-12">
+        <span class="uppercase tracking-[0.25em] text-xs text-rosegold/80 font-medium">Favorite Snapshots</span>
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-white text-glow mt-1">Pictures of Us</h2>
+        <p class="text-rose-100/80 text-sm mt-2">Tap any photo to zoom in, or use the subtle upload button if a local preview needs reloading.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 items-start">
+        
+        <!-- Photo Card 1 -->
+        <article class="polaroid glass-card rounded-3xl p-4 pb-6 -rotate-2 flex flex-col">
+          <div class="relative rounded-2xl overflow-hidden bg-black/40 aspect-[4/5] mb-4 cursor-zoom-in group" onclick="openLightbox('img1', 'Our silly, unforgettable moments — I miss your laugh so much.')">
+            <img id="img1" src="images/WhatsApp Image 2026-12-10 at 11.56.44.jpeg" alt="Our silly, unforgettable moments" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="handleImageFallback(this, 'Photo 1')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center pb-3">
+              <span class="text-xs text-white bg-black/50 backdrop-blur px-3 py-1 rounded-full">Tap to view</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-center text-rose-50 text-sm sm:text-base leading-relaxed px-2">
+            "Our silly, unforgettable moments — I miss your laugh so much."
+          </p>
+          <label class="mt-3 self-center cursor-pointer text-[11px] text-rosegold/70 hover:text-rosegold underline underline-offset-4 transition">
+            Load photo from device
+            <input type="file" accept="image/*" class="hidden" onchange="loadLocalImage(event, 'img1')" />
+          </label>
+        </article>
+
+        <!-- Photo Card 2 -->
+        <article class="polaroid glass-card rounded-3xl p-4 pb-6 md:translate-y-4 rotate-1 flex flex-col">
+          <div class="relative rounded-2xl overflow-hidden bg-black/40 aspect-[4/5] mb-4 cursor-zoom-in group" onclick="openLightbox('img2', 'Every time I look at this, my heart smiles. Wish you were right here.')">
+            <img id="img2" src="images/WhatsApp Image 2026-12-10 at 11.58.04 (3).jpeg" alt="Every time I look at this, my heart smiles" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="handleImageFallback(this, 'Photo 2')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center pb-3">
+              <span class="text-xs text-white bg-black/50 backdrop-blur px-3 py-1 rounded-full">Tap to view</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-center text-rose-50 text-sm sm:text-base leading-relaxed px-2">
+            "Every time I look at this, my heart smiles. Wish you were right here."
+          </p>
+          <label class="mt-3 self-center cursor-pointer text-[11px] text-rosegold/70 hover:text-rosegold underline underline-offset-4 transition">
+            Load photo from device
+            <input type="file" accept="image/*" class="hidden" onchange="loadLocalImage(event, 'img2')" />
+          </label>
+        </article>
+
+        <!-- Photo Card 3 -->
+        <article class="polaroid glass-card rounded-3xl p-4 pb-6 rotate-2 flex flex-col">
+          <div class="relative rounded-2xl overflow-hidden bg-black/40 aspect-[4/5] mb-4 cursor-zoom-in group" onclick="openLightbox('img3', 'Counting down the moments until I get to hold you close again.')">
+            <img id="img3" src="images/WhatsApp Image 2026-12-22 at 20.49.37.jpeg" alt="Counting down the moments until I get to hold you close again" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="handleImageFallback(this, 'Photo 3')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end justify-center pb-3">
+              <span class="text-xs text-white bg-black/50 backdrop-blur px-3 py-1 rounded-full">Tap to view</span>
+            </div>
+          </div>
+          <p class="font-serif italic text-center text-rose-50 text-sm sm:text-base leading-relaxed px-2">
+            "Counting down the moments until I get to hold you close again."
+          </p>
+          <label class="mt-3 self-center cursor-pointer text-[11px] text-rosegold/70 hover:text-rosegold underline underline-offset-4 transition">
+            Load photo from device
+            <input type="file" accept="image/*" class="hidden" onchange="loadLocalImage(event, 'img3')" />
+          </label>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. HEARTFELT LOVE LETTER ================= -->
+    <section id="note" class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24 mb-10">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 md:p-12 text-center relative overflow-hidden">
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-rose-500/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-purple-500/25 blur-3xl pointer-events-none"></div>
+
+        <span class="uppercase tracking-[0.25em] text-xs text-rosegold/80 font-medium">From My Heart To Yours</span>
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-rosegold text-glow mt-2 mb-6">A Little Note For You</h2>
+
+        <div class="space-y-4 font-serif text-rose-50/95 text-base sm:text-lg leading-relaxed max-w-xl mx-auto text-left sm:text-center">
+          <p>
+            My love, I made this little corner of the internet just to remind you how deeply I miss you. Every day without you feels a little quieter, and every time I think of your smile, your warmth, and the way you make everything feel right, my heart aches to be close to you.
+          </p>
+          <p>
+            I miss our laughs, our silly moments, and even the simplest times just sitting beside each other. Until I get to wrap my arms around you again, please know that you are always on my mind and forever in my heart.
+          </p>
+          <p class="font-script text-3xl sm:text-4xl text-rosegold pt-3">
+            Always yours, missing you endlessly.
+          </p>
+        </div>
+
+        <!-- Interactive "Send Me a Hug" Button -->
+        <div class="mt-10 flex flex-col items-center">
+          <button id="hugBtn" class="glow-btn px-8 py-4 rounded-full bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 text-white font-medium text-sm sm:text-base border border-rosegold/40 flex items-center gap-2.5 active:scale-95 transition">
+            <span>🤗</span>
+            <span>Press When You Miss Me Too</span>
+          </button>
+
+          <!-- Dynamic Sweet Message Display -->
+          <div id="sweetMessageBox" class="mt-5 min-h-[3.2rem] flex items-center justify-center px-4 py-2 rounded-2xl bg-white/10 border border-rosegold/20 text-rose-100 text-sm sm:text-base font-serif italic transition-all duration-300 opacity-0 translate-y-2">
+            Sending you the warmest, tightest hug right now...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 text-center text-xs text-rose-200/60 pb-24 sm:pb-8">
+      Made with all my love &amp; purple-red roses just for you ❤️💜
+    </footer>
+  </main>
+
+  <!-- ================= FLOATING BACKGROUND MUSIC PLAYER ================= -->
+  <audio id="bgMusic" src="4 44.mp3" loop preload="auto"></audio>
+
+  <div id="musicPlayer" class="fixed bottom-4 right-4 z-40 glass-card rounded-2xl p-3 sm:px-4 sm:py-3 flex items-center gap-3 max-w-[92vw] border border-rosegold/30 shadow-2xl">
+    <!-- Play / Pause Button -->
+    <button id="musicPlayBtn" class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-rose-600 to-purple-700 hover:from-rose-500 hover:to-purple-600 text-white flex items-center justify-center shadow-lg transition play-pulse" aria-label="Play or pause background music" title="Play / Pause Music">
+      <span id="musicPlayIcon" class="text-sm ml-0.5">▶</span>
+    </button>
+
+    <!-- Song Info & Equalizer -->
+    <div class="flex flex-col min-w-0">
+      <div class="flex items-center gap-2">
+        <span id="musicTitle" class="text-xs sm:text-sm font-medium text-rose-50 truncate max-w-[110px] sm:max-w-[130px]">Our Song</span>
+        <div id="eqWave" class="flex items-end gap-[2px] h-5" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+      </div>
+      <!-- Compact Volume Row -->
+      <div class="flex items-center gap-2 mt-1">
+        <button id="musicMuteBtn" class="text-xs text-rosegold/90 hover:text-white transition" aria-label="Mute or unmute music" title="Mute / Unmute">
+          <span id="musicMuteIcon">🔊</span>
+        </button>
+        <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.7" class="w-16 sm:w-20 h-1 accent-rose-500 cursor-pointer rounded-lg" aria-label="Music volume" />
+      </div>
+    </div>
+
+    <!-- Subtle Local Audio File Picker -->
+    <label class="cursor-pointer w-8 h-8 shrink-0 rounded-full bg-white/10 hover:bg-white/25 border border-rosegold/25 text-rosegold flex items-center justify-center text-xs transition" title="Change Song / Load Audio File">
+      <span>📁</span>
+      <input type="file" accept="audio/*" class="hidden" onchange="loadLocalAudio(event)" />
+    </label>
+  </div>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-3xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl transition" aria-label="Close">
+        &times;
+      </button>
+      <img id="lightboxImg" src="" alt="Zoomed memory" class="max-h-[75vh] w-auto rounded-2xl border border-rosegold/30 shadow-2xl object-contain" />
+      <p id="lightboxCaption" class="font-serif italic text-rosegold text-center mt-4 text-sm sm:text-base max-w-lg"></p>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* ----------------------------------------------------
+     * 1. PROGRAMMED SPINNING ROSE (HTML5 Canvas)
+     * ---------------------------------------------------- */
+    const roseCanvas = document.getElementById('roseCanvas');
+    const rCtx = roseCanvas.getContext('2d');
+    let roseAngle = 0;
+    let roseSpeedMultiplier = 1; // 1 = gentle, 2.5 = romantic swirl, 0 = paused
+    const speedStates = [
+      { mult: 1, label: 'Spin: Gentle', icon: '✨' },
+      { mult: 2.6, label: 'Spin: Twirl', icon: '💫' },
+      { mult: 0, label: 'Spin: Paused', icon: '🌹' }
+    ];
+    let currentSpeedIndex = 0;
+
+    function resizeRoseCanvas() {
+      const rect = roseCanvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      roseCanvas.width = rect.width * dpr;
+      roseCanvas.height = rect.height * dpr;
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawSingleRose(ctx, cx, cy, scale, angleOffset) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angleOffset);
+      ctx.scale(scale, scale);
+
+      // Draw soft glowing leaves underneath
+      const leafAngles = [0.4, 2.3, 4.1, 5.4];
+      leafAngles.forEach(a => {
+        ctx.save();
+        ctx.rotate(a);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(28, -32, 85, -35, 118, 0);
+        ctx.bezierCurveTo(85, 35, 28, 32, 0, 0);
+        const leafGrad = ctx.createLinearGradient(0, 0, 118, 0);
+        leafGrad.addColorStop(0, 'rgba(72, 16, 86, 0.9)');
+        leafGrad.addColorStop(1, 'rgba(130, 32, 110, 0.5)');
+        ctx.fillStyle = leafGrad;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Layered math-based rose petals (outer to inner)
+      const layers = [
+        { count: 10, dist: 56, rx: 46, ry: 34, c1: '#590d22', c2: '#a4133c', rot: 0.2 },
+        { count: 9,  dist: 44, rx: 40, ry: 29, c1: '#800f2f', c2: '#c9184a', rot: 0.6 },
+        { count: 8,  dist: 34, rx: 33, ry: 24, c1: '#a4133c', c2: '#ff4d6d', rot: 1.0 },
+        { count: 7,  dist: 24, rx: 26, ry: 19, c1: '#c9184a', c2: '#ff758f', rot: 1.5 },
+        { count: 6,  dist: 15, rx: 19, ry: 14, c1: '#800f2f', c2: '#ff8fa3', rot: 2.0 },
+        { count: 5,  dist: 8,  rx: 12, ry: 9,  c1: '#590d22', c2: '#ffb3c1', rot: 2.6 }
+      ];
+
+      layers.forEach((layer, li) => {
+        for (let i = 0; i < layer.count; i++) {
+          const theta = (i * Math.PI * 2) / layer.count + layer.rot + (li % 2 === 0 ? 0.15 : -0.15);
+          ctx.save();
+          ctx.rotate(theta);
+          // Slight 3D breathing wobble per petal
+          const wobble = Math.sin(roseAngle * 2 + i + li) * 2.5;
+          const grad = ctx.createRadialGradient(layer.dist, 0, 2, layer.dist + wobble, 0, layer.rx);
+          grad.addColorStop(0, layer.c2);
+          grad.addColorStop(0.75, layer.c1);
+          grad.addColorStop(1, 'rgba(65, 10, 50, 0.85)');
+
+          ctx.beginPath();
+          ctx.ellipse(layer.dist + wobble, 0, layer.rx, layer.ry, Math.PI / 5, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 204, 213, 0.25)';
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+      });
+
+      // Glowing rose heart center
+      const centerGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, 14);
+      centerGrad.addColorStop(0, '#ffd6e0');
+      centerGrad.addColorStop(0.5, '#ff4d6d');
+      centerGrad.addColorStop(1, '#590d22');
+      ctx.beginPath();
+      ctx.arc(0, 0, 13, 0, Math.PI * 2);
+      ctx.fillStyle = centerGrad;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function animateRose() {
+      const rect = roseCanvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      rCtx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h / 2;
+      const baseScale = Math.min(w, h) / 270;
+
+      // Subtle orbiting mini rosebuds
+      const orbitCount = 3;
+      const orbitRadius = Math.min(w, h) * 0.34;
+      for (let i = 0; i < orbitCount; i++) {
+        const oa = -roseAngle * 0.8 + (i * Math.PI * 2) / orbitCount;
+        const bx = cx + Math.cos(oa) * orbitRadius;
+        const by = cy + Math.sin(oa) * orbitRadius;
+        drawSingleRose(rCtx, bx, by, baseScale * 0.28, roseAngle * 1.6 + i);
+      }
+
+      // Main spinning rose at center
+      drawSingleRose(rCtx, cx, cy, baseScale * 0.92, roseAngle);
+
+      roseAngle += 0.008 * roseSpeedMultiplier;
+      requestAnimationFrame(animateRose);
+    }
+
+    document.getElementById('toggleSpeedBtn').addEventListener('click', () => {
+      currentSpeedIndex = (currentSpeedIndex + 1) % speedStates.length;
+      const state = speedStates[currentSpeedIndex];
+      roseSpeedMultiplier = state.mult;
+      document.getElementById('speedLabel').textContent = state.label;
+      document.getElementById('speedIcon').textContent = state.icon;
+    });
+
+    /* ----------------------------------------------------
+     * 2. FLOATING PETALS & HEARTS PARTICLE ENGINE
+     * ---------------------------------------------------- */
+    const pCanvas = document.getElementById('particlesCanvas');
+    const pCtx = pCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeParticlesCanvas() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+
+    function createParticle(x, y, burst = false) {
+      const types = ['petal', 'heart', 'sparkle'];
+      const type = types[Math.floor(Math.random() * types.length)];
+      const colors = ['#ff4d6d', '#c9184a', '#a855f7', '#e879f9', '#f7c6c7', '#fb7185'];
+      return {
+        x: x ?? Math.random() * pCanvas.width,
+        y: y ?? -20,
+        vx: burst ? (Math.random() - 0.5) * 8 : (Math.random() - 0.5) * 0.9,
+        vy: burst ? (Math.random() - 0.8) * 8 : Math.random() * 1.3 + 0.5,
+        size: Math.random() * 8 + 5,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.06,
+        alpha: Math.random() * 0.55 + 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        type,
+        burst
+      };
+    }
+
+    function initAmbientParticles() {
+      particles = [];
+      const count = window.innerWidth < 640 ? 22 : 36;
+      for (let i = 0; i < count; i++) {
+        const p = createParticle();
+        p.y = Math.random() * pCanvas.height;
+        particles.push(p);
+      }
+    }
+
+    function burstParticles(originX, originY, amount = 32) {
+      for (let i = 0; i < amount; i++) {
+        particles.push(createParticle(originX, originY, true));
+      }
+    }
+
+    function drawHeart(ctx, size) {
+      ctx.beginPath();
+      const s = size * 0.6;
+      ctx.moveTo(0, s * 0.4);
+      ctx.bezierCurveTo(0, -s * 0.3, -s * 1.2, -s * 0.3, -s * 1.2, s * 0.5);
+      ctx.bezierCurveTo(-s * 1.2, s * 1.2, 0, s * 1.7, 0, s * 2.1);
+      ctx.bezierCurveTo(0, s * 1.7, s * 1.2, s * 1.2, s * 1.2, s * 0.5);
+      ctx.bezierCurveTo(s * 1.2, -s * 0.3, 0, -s * 0.3, 0, s * 0.4);
+      ctx.fill();
+    }
+
+    function animateParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+
+        if (p.burst) {
+          p.vy += 0.14; // gentle gravity
+          p.alpha -= 0.008;
+        }
+
+        pCtx.save();
+        pCtx.globalAlpha = Math.max(0, p.alpha);
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.rot);
+        pCtx.fillStyle = p.color;
+
+        if (p.type === 'heart') {
+          drawHeart(pCtx, p.size);
+        } else if (p.type === 'petal') {
+          pCtx.beginPath();
+          pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          pCtx.fill();
+        } else {
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 0.3, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+        pCtx.restore();
+
+        // Recycle ambient particles, remove faded burst particles
+        if (p.burst && p.alpha <= 0) {
+          particles.splice(i, 1);
+        } else if (!p.burst && p.y > pCanvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * pCanvas.width;
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    document.getElementById('burstPetalsBtn').addEventListener('click', () => {
+      const rect = roseCanvas.getBoundingClientRect();
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+    });
+
+    roseCanvas.addEventListener('click', (e) => {
+      burstParticles(e.clientX, e.clientY, 30);
+    });
+
+    /* ----------------------------------------------------
+     * 3. VIDEO CONTROLS & LOCAL FILE PICKER FALLBACK
+     * ---------------------------------------------------- */
+    const videoEl = document.getElementById('ourVideo');
+    const videoFallback = document.getElementById('videoFallback');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const muteToggleBtn = document.getElementById('muteToggleBtn');
+
+    videoEl.addEventListener('error', () => {
+      videoFallback.classList.remove('hidden');
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+      if (videoEl.paused) {
+        videoEl.play().catch(() => {});
+        document.getElementById('playPauseIcon').textContent = '⏸';
+        document.getElementById('playPauseText').textContent = 'Pause';
+        syncMusicWithVideo();
+      } else {
+        videoEl.pause();
+        document.getElementById('playPauseIcon').textContent = '▶';
+        document.getElementById('playPauseText').textContent = 'Play';
+        restoreMusicVolume();
+      }
+    });
+
+    muteToggleBtn.addEventListener('click', () => {
+      videoEl.muted = !videoEl.muted;
+      document.getElementById('muteIcon').textContent = videoEl.muted ? '🔇' : '🔊';
+      document.getElementById('muteText').textContent = videoEl.muted ? 'Unmute' : 'Mute';
+      syncMusicWithVideo();
+    });
+
+    function loadLocalVideo(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      videoEl.src = url;
+      videoFallback.classList.add('hidden');
+      videoEl.play().catch(() => {});
+      document.getElementById('playPauseIcon').textContent = '⏸';
+      document.getElementById('playPauseText').textContent = 'Pause';
+      syncMusicWithVideo();
+    }
+
+    /* ----------------------------------------------------
+     * 3B. BACKGROUND MUSIC PLAYER & SMART AUTOPLAY
+     * ---------------------------------------------------- */
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPlayBtn = document.getElementById('musicPlayBtn');
+    const musicPlayIcon = document.getElementById('musicPlayIcon');
+    const musicMuteBtn = document.getElementById('musicMuteBtn');
+    const musicMuteIcon = document.getElementById('musicMuteIcon');
+    const musicVolume = document.getElementById('musicVolume');
+    const musicTitle = document.getElementById('musicTitle');
+    const eqWave = document.getElementById('eqWave');
+
+    let userTargetVolume = 0.7;
+    let musicStartedOnce = false;
+    let isDuckingForVideo = false;
+    bgMusic.volume = userTargetVolume;
+
+    function updateMusicUI() {
+      const playing = !bgMusic.paused;
+      musicPlayIcon.textContent = playing ? '⏸' : '▶';
+      musicPlayIcon.classList.toggle('ml-0.5', !playing);
+      eqWave.classList.toggle('eq-playing', playing);
+      if (playing) {
+        musicPlayBtn.classList.remove('play-pulse');
+      }
+      musicMuteIcon.textContent = bgMusic.muted || bgMusic.volume === 0 ? '🔇' : '🔊';
+    }
+
+    function attemptPlayMusic() {
+      bgMusic.play()
+        .then(() => {
+          musicStartedOnce = true;
+          updateMusicUI();
+        })
+        .catch(() => {
+          // Autoplay blocked by browser; keep gentle pulse until first tap
+          musicPlayBtn.classList.add('play-pulse');
+          updateMusicUI();
+        });
+    }
+
+    musicPlayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      musicStartedOnce = true;
+      if (bgMusic.paused) {
+        bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
+      updateMusicUI();
+    });
+
+    musicMuteBtn.addEventListener('click', () => {
+      bgMusic.muted = !bgMusic.muted;
+      updateMusicUI();
+    });
+
+    musicVolume.addEventListener('input', (e) => {
+      userTargetVolume = parseFloat(e.target.value);
+      bgMusic.muted = userTargetVolume === 0;
+      if (!isDuckingForVideo) {
+        bgMusic.volume = userTargetVolume;
+      }
+      updateMusicUI();
+    });
+
+    function loadLocalAudio(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      bgMusic.src = url;
+      const cleanName = file.name.replace(/\.[^/.]+$/, '').slice(0, 26);
+      musicTitle.textContent = cleanName || 'Our Song';
+      bgMusic.volume = userTargetVolume;
+      attemptPlayMusic();
+    }
+
+    // Automatically lower music volume when the video plays unmuted
+    function syncMusicWithVideo() {
+      if (!videoEl.paused && !videoEl.muted) {
+        isDuckingForVideo = true;
+        bgMusic.volume = Math.min(userTargetVolume, 0.12);
+      } else {
+        restoreMusicVolume();
+      }
+    }
+
+    function restoreMusicVolume() {
+      isDuckingForVideo = false;
+      bgMusic.volume = userTargetVolume;
+    }
+
+    // Smart autoplay on first user interaction anywhere on the page
+    function onFirstInteraction() {
+      if (!musicStartedOnce && bgMusic.paused) {
+        attemptPlayMusic();
+      }
+      document.removeEventListener('click', onFirstInteraction);
+      document.removeEventListener('touchstart', onFirstInteraction);
+    }
+    document.addEventListener('click', onFirstInteraction);
+    document.addEventListener('touchstart', onFirstInteraction);
+
+    bgMusic.addEventListener('play', updateMusicUI);
+    bgMusic.addEventListener('pause', updateMusicUI);
+
+    /* ----------------------------------------------------
+     * 4. PHOTO FALLBACK & LIGHTBOX
+     * ---------------------------------------------------- */
+    function handleImageFallback(img, label) {
+      img.onerror = null;
+      img.src = `https://placehold.co/600x750/3d0c4f/f7c6c7?text=${encodeURIComponent(label + ' • Tap to Load')}`;
+    }
+
+    function loadLocalImage(event, imgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById(imgId).src = url;
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    function openLightbox(imgId, caption) {
+      lightboxImg.src = document.getElementById(imgId).src;
+      lightboxCaption.textContent = `"${caption}"`;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== lightbox) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    /* ----------------------------------------------------
+     * 5. INTERACTIVE "SEND ME A HUG" BUTTON
+     * ---------------------------------------------------- */
+    const sweetMessages = [
+      "Sending you the warmest, tightest hug right now 🤗❤️",
+      "I miss your laugh more than words can ever say ✨",
+      "Counting down every second until I can hold you close again 🌹",
+      "You're my favorite person, my safe place, and my whole heart 💜",
+      "No matter the distance, I'm always right there thinking of you 💕"
+    ];
+    let msgIdx = 0;
+
+    document.getElementById('hugBtn').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      burstParticles(rect.left + rect.width / 2, rect.top, 48);
+
+      const box = document.getElementById('sweetMessageBox');
+      box.textContent = sweetMessages[msgIdx];
+      msgIdx = (msgIdx + 1) % sweetMessages.length;
+
+      box.classList.remove('opacity-0', 'translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+    });
+
+    /* ----------------------------------------------------
+     * 6. INITIALIZATION ON LOAD & RESIZE
+     * ---------------------------------------------------- */
+    window.addEventListener('resize', () => {
+      resizeRoseCanvas();
+      resizeParticlesCanvas();
+    });
+
+    window.addEventListener('load', () => {
+      resizeRoseCanvas();
+      resizeParticlesCanvas();
+      initAmbientParticles();
+      animateRose();
+      animateParticles();
+      attemptPlayMusic();
+    });
+  </script>
+</body>
+</html>
